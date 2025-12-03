@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import "./App.css";
 
@@ -8,19 +7,19 @@ function App() {
   const [notes, setNotes] = useState([]);
   const [noteText, setNoteText] = useState("");
 
- 
+  // Load notes at start
   useEffect(() => {
     const savedNotes = localStorage.getItem(STORAGE_KEY);
     if (savedNotes) {
       try {
         setNotes(JSON.parse(savedNotes));
-      } catch (error) {
-        console.error("Failed to parse notes from localStorage", error);
+      } catch (err) {
+        console.error("Error reading notes from localStorage", err);
       }
     }
   }, []);
 
-
+  // Save notes whenever they change
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
   }, [notes]);
@@ -37,13 +36,12 @@ function App() {
       createdAt: new Date().toISOString(),
     };
 
-
-    setNotes((prevNotes) => [newNote, ...prevNotes]);
+    setNotes((prev) => [newNote, ...prev]); // add to TOP
     setNoteText("");
   };
 
   const handleDeleteNote = (id) => {
-    setNotes((prevNotes) => prevNotes.filter((note) => note.id !== id));
+    setNotes((prev) => prev.filter((note) => note.id !== id));
   };
 
   return (
